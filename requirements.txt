@@ -1,0 +1,12 @@
+langchain
+langchain-groq
+langchain-community
+chromadb
+pydantic
+python-dotenv
+fastapi
+uvicorn
+streamlit
+langchain-chroma
+langchain-huggingface
+sentence-transformers

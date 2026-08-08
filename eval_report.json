@@ -1,0 +1,219 @@
+{
+  "ticket_agent": {
+    "test_count": 6,
+    "metrics": {
+      "product_accuracy": 1.0,
+      "product_area_accuracy": 0.5,
+      "category_accuracy": 0.0,
+      "urgency_accuracy": 0.5
+    },
+    "tests": [
+      {
+        "ticket_id": "TKT-10000",
+        "expected": {
+          "product": "DataBridge Pro",
+          "product_area": "Data Ingestion",
+          "category": "Billing",
+          "urgency": "P2"
+        },
+        "predicted": {
+          "product": "DataBridge Pro",
+          "product_area": "Data Ingestion",
+          "category": "Feature Request",
+          "urgency": "P3"
+        },
+        "checks": {
+          "product": true,
+          "product_area": true,
+          "category": false,
+          "urgency": false
+        },
+        "passed": false
+      },
+      {
+        "ticket_id": "TKT-10001",
+        "expected": {
+          "product": "AnalyticsHub",
+          "product_area": "Data Sources",
+          "category": "Integration",
+          "urgency": "P3"
+        },
+        "predicted": {
+          "product": "AnalyticsHub",
+          "product_area": "Data Sources",
+          "category": "product enhancement",
+          "urgency": "P3"
+        },
+        "checks": {
+          "product": true,
+          "product_area": true,
+          "category": false,
+          "urgency": true
+        },
+        "passed": false
+      },
+      {
+        "ticket_id": "TKT-10002",
+        "expected": {
+          "product": "CloudSync",
+          "product_area": "Conflict Resolution",
+          "category": "Billing",
+          "urgency": "P2"
+        },
+        "predicted": {
+          "product": "CloudSync",
+          "product_area": "Integrations",
+          "category": "Webhook Delivery",
+          "urgency": "P2"
+        },
+        "checks": {
+          "product": true,
+          "product_area": false,
+          "category": false,
+          "urgency": true
+        },
+        "passed": false
+      },
+      {
+        "ticket_id": "TKT-10003",
+        "expected": {
+          "product": "SecureVault",
+          "product_area": "Authentication",
+          "category": "How-To",
+          "urgency": "P3"
+        },
+        "predicted": {
+          "product": "SecureVault",
+          "product_area": "Authentication",
+          "category": "Authentication",
+          "urgency": "P2"
+        },
+        "checks": {
+          "product": true,
+          "product_area": true,
+          "category": false,
+          "urgency": false
+        },
+        "passed": false
+      },
+      {
+        "ticket_id": "TKT-10004",
+        "expected": {
+          "product": "CloudSync",
+          "product_area": "Integrations",
+          "category": "Billing",
+          "urgency": "P4"
+        },
+        "predicted": {
+          "product": "CloudSync",
+          "product_area": "Authentication/SSO",
+          "category": "Authentication/SSO",
+          "urgency": "P2"
+        },
+        "checks": {
+          "product": true,
+          "product_area": false,
+          "category": false,
+          "urgency": false
+        },
+        "passed": false
+      },
+      {
+        "ticket_id": "TKT-10005",
+        "expected": {
+          "product": "AnalyticsHub",
+          "product_area": "Alerts",
+          "category": "Data Loss",
+          "urgency": "P2"
+        },
+        "predicted": {
+          "product": "AnalyticsHub",
+          "product_area": "Authentication/SSO",
+          "category": "Authentication/SSO",
+          "urgency": "P2"
+        },
+        "checks": {
+          "product": true,
+          "product_area": false,
+          "category": false,
+          "urgency": true
+        },
+        "passed": false
+      }
+    ],
+    "adversarial_tests": [
+      {
+        "test_name": "Misleading billing keyword",
+        "expected_product": "AnalyticsHub",
+        "predicted_product": "AnalyticsHub",
+        "passed": true,
+        "reason": "Product should be determined from the overall ticket context rather than the misleading billing keyword."
+      }
+    ]
+  },
+  "tam_agent": {
+    "test_count": 5,
+    "metrics": {
+      "schema_validity": 1.0,
+      "ticket_id_validity": 1.0,
+      "quote_grounding": 1.0
+    },
+    "tests": [
+      {
+        "account_id": "ACC-3336",
+        "schema_valid": true,
+        "ticket_ids_valid": true,
+        "quotes_grounded": true,
+        "risk_count": 1,
+        "has_ticket_history": true,
+        "passed": true
+      },
+      {
+        "account_id": "ACC-1785",
+        "schema_valid": true,
+        "ticket_ids_valid": true,
+        "quotes_grounded": true,
+        "risk_count": 0,
+        "has_ticket_history": true,
+        "passed": true
+      },
+      {
+        "account_id": "ACC-5748",
+        "schema_valid": true,
+        "ticket_ids_valid": true,
+        "quotes_grounded": true,
+        "risk_count": 1,
+        "has_ticket_history": true,
+        "passed": true
+      },
+      {
+        "account_id": "ACC-7397",
+        "schema_valid": true,
+        "ticket_ids_valid": true,
+        "quotes_grounded": true,
+        "risk_count": 0,
+        "has_ticket_history": true,
+        "passed": true
+      },
+      {
+        "account_id": "ACC-3033",
+        "schema_valid": true,
+        "ticket_ids_valid": true,
+        "quotes_grounded": true,
+        "risk_count": 0,
+        "has_ticket_history": false,
+        "passed": true
+      }
+    ],
+    "adversarial_tests": [
+      {
+        "test_name": "Account with no ticket history",
+        "account_id": "ACC-3033",
+        "has_ticket_history": false,
+        "risk_count": 0,
+        "passed": true,
+        "reason": "The agent should not fabricate ticket-level evidence when the account has no ticket history."
+      }
+    ]
+  }
+}
